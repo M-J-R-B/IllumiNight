@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    
+    <!-- Lightbulb base -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M24,8C18.48,8 14,12.48 14,18C14,21.31 15.79,24.23 18.5,25.5V28C18.5,29.38 19.62,30.5 21,30.5H27C28.38,30.5 29.5,29.38 29.5,28V25.5C32.21,24.23 34,21.31 34,18C34,12.48 29.52,8 24,8Z"/>
+    
+    <!-- Lightbulb filament -->
+    <path
+        android:fillColor="#FFA500"
+        android:pathData="M22,20H26V22H22V20Z"/>
+    <path
+        android:fillColor="#FFA500"
+        android:pathData="M23,22H25V24H23V22Z"/>
+    
+    <!-- Rays of light -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M24,4L26,8L22,8L24,4Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M24,44L26,40L22,40L24,44Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M4,24L8,26L8,22L4,24Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M44,24L40,26L40,22L44,24Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M8,8L10,10L6,14L4,12L8,8Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M40,40L44,36L42,34L38,38L40,40Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M8,40L10,38L14,42L12,44L8,40Z"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M40,8L38,10L34,6L36,4L40,8Z"/>
+</vector>
