@@ -17,7 +17,7 @@ class LoginPresenter(private val repo: AuthRepository) : LoginContract.Presenter
 
     override fun onLoginClicked(email: String, password: String) {
         val emailErr = Validation.emailError(email)
-        val passErr = Validation.passwordError(password)
+        val passErr = Validation.passwordErrorForLogin(password)
         view?.showEmailError(emailErr)
         view?.showPasswordError(passErr)
         if (emailErr != null || passErr != null) return

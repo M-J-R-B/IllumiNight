@@ -32,6 +32,14 @@ class HomeFragment : Fragment(), HomeContract.View {
         binding.recycler.adapter = adapter
 
         binding.btnLogout.setOnClickListener { presenter.onLogout() }
+        
+        // Temporary debug button - remove after testing
+        binding.btnLogout.setOnLongClickListener {
+            ServiceLocator.authRepository.clearAllUsers()
+            showMessage("All users cleared!")
+            true
+        }
+        
         presenter.load()
     }
 

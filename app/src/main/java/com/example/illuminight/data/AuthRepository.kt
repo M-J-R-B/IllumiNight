@@ -6,6 +6,7 @@ interface AuthRepository {
     fun isLoggedIn(): Boolean
     fun currentUserName(): String?
     fun logout()
+    fun clearAllUsers()
     fun getHomeItems(): List<String>
     fun observeLightState(callback: (Boolean) -> Unit)
 }

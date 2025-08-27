@@ -8,8 +8,30 @@ class InMemoryAuthRepository(private val context: Context) : AuthRepository {
     private val prefs: SharedPreferences =
         context.getSharedPreferences("auth_prefs", Context.MODE_PRIVATE)
 
-    // VERY simple in-memory user store for demo (email -> Pair(name, password))
-    private val users = mutableMapOf<String, Pair<String, String>>()
+    // Load saved users from SharedPreferences on initialization
+    private val users = mutableMapOf<String, Pair<String, String>>().apply {
+        loadUsersFromPrefs()
+    }
+
+    private fun MutableMap<String, Pair<String, String>>.loadUsersFromPrefs() {
+        val savedUsers = prefs.getStringSet(KEY_SAVED_USERS, emptySet()) ?: emptySet()
+        for (userString in savedUsers) {
+            val parts = userString.split("|")
+            if (parts.size == 3) {
+                val email = parts[0]
+                val name = parts[1]
+                val password = parts[2]
+                this[email] = name to password
+            }
+        }
+    }
+
+    private fun saveUsersToPrefs() {
+        val userStrings = users.map { (email, namePassword) ->
+            "$email|${namePassword.first}|${namePassword.second}"
+        }.toSet()
+        prefs.edit().putStringSet(KEY_SAVED_USERS, userStrings).apply()
+    }
 
     override suspend fun login(email: String, password: String): Result<User> {
         delay(400) // simulate I/O
@@ -25,6 +47,7 @@ class InMemoryAuthRepository(private val context: Context) : AuthRepository {
         delay(400)
         if (users.containsKey(email)) return Result.failure(IllegalStateException("Email already registered"))
         users[email] = name to password
+        saveUsersToPrefs()
         return Result.success(Unit)
     }
 
@@ -34,6 +57,12 @@ class InMemoryAuthRepository(private val context: Context) : AuthRepository {
 
     override fun logout() {
         prefs.edit().remove(KEY_CURRENT_NAME).remove(KEY_CURRENT_EMAIL).apply()
+    }
+
+    override fun clearAllUsers() {
+        users.clear()
+        prefs.edit().remove(KEY_SAVED_USERS).apply()
+        logout()
     }
 
     override fun getHomeItems(): List<String> = listOf(
@@ -46,6 +75,7 @@ class InMemoryAuthRepository(private val context: Context) : AuthRepository {
     companion object {
         private const val KEY_CURRENT_NAME = "current_name"
         private const val KEY_CURRENT_EMAIL = "current_email"
+        private const val KEY_SAVED_USERS = "saved_users"
     }
 
     private var lightOn = false

@@ -18,7 +18,7 @@ class RegisterPresenter(private val repo: AuthRepository) : RegisterContract.Pre
     override fun onRegisterClicked(name: String, email: String, password: String, confirm: String) {
         val nameErr = Validation.nameError(name)
         val emailErr = Validation.emailError(email)
-        val passErr = Validation.passwordError(password)
+        val passErr = Validation.passwordErrorForRegistration(password)
         val confirmErr = if (confirm != password) "Passwords do not match" else null
 
         view?.showNameError(nameErr)
